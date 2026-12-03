@@ -29,6 +29,17 @@ function save() {
     try { fs.writeFileSync(DB_FILE, JSON.stringify(db)); } catch {}
   }, 200);
 }
+/* добивка личных кодов участникам, созданным до этой фичи */
+for (const coven of Object.values(db.covens || {})) {
+  let touched = false;
+  for (const m of coven.members || []) {
+    if (!m.code) {
+      m.code = memberCode(coven);
+      touched = true;
+    }
+  }
+  if (touched) save();
+}
 
 function newCode() {
   for (let t = 0; t < 50; t++) {
@@ -39,6 +50,14 @@ function newCode() {
   return crypto.randomBytes(3).toString("hex").toUpperCase();
 }
 const token = () => crypto.randomBytes(16).toString("hex");
+function memberCode(coven) {
+  for (let t = 0; t < 50; t++) {
+    let s = "";
+    for (let i = 0; i < 6; i++) s += CODE_ABC[crypto.randomInt(CODE_ABC.length)];
+    if (!coven.members.some((m) => m.code === s)) return s;
+  }
+  return crypto.randomBytes(4).toString("hex").toUpperCase();
+}
 const esc = (s) => String(s ?? "").slice(0, 120);
 
 function pubMembers(coven) {
@@ -133,11 +152,21 @@ const server = http.createServer(async (req, res) => {
       if (c.members.some((m) => m.name.toLowerCase() === name.toLowerCase()))
         return send(res, 409, { error: "Такой грешник уже в Книге. Добавь фамилию или отдел." });
       if (c.members.length >= 60) return send(res, 400, { error: "Котёл переполнен (60 душ). Заводи второй ковен." });
-      const m = { id: crypto.randomUUID(), token: token(), name, sin: b.sin, wish: esc(b.wish || ""), excluded: [] };
+      const m = { id: crypto.randomUUID(), token: token(), code: memberCode(c), name, sin: b.sin, wish: esc(b.wish || ""), excluded: [] };
       c.members.push(m);
       c.drawn = false; c.pairs = {};
       save();
-      return send(res, 200, { memberId: m.id, token: m.token, name: m.name });
+      return send(res, 200, { memberId: m.id, token: m.token, memberCode: m.code, name: m.name });
+    }
+
+    if (p === "/api/coven/restore" && req.method === "POST") {
+      const b = await readBody(req);
+      const c = db.covens[(b.code || "").toUpperCase()];
+      if (!c) return send(res, 404, { error: "Ковен не найден. Проверь код." });
+      const code = String(b.memberCode || "").trim().toUpperCase();
+      const me = c.members.find((m) => (m.code || "").toUpperCase() === code);
+      if (!code || !me) return send(res, 404, { error: "Такой личный код в этом ковене не числится. Проверь буквы и цифры." });
+      return send(res, 200, { memberId: me.id, token: me.token, memberCode: me.code, name: me.name });
     }
 
     if (p === "/api/coven/exclude" && req.method === "POST") {
@@ -184,10 +213,11 @@ const server = http.createServer(async (req, res) => {
       if (!c) return send(res, 404, { error: "Ковен не найден." });
       const me = findMember(c, url.searchParams.get("token") || "");
       if (!me) return send(res, 403, { error: "Ты не в этом ковене. Зарегистрируйся." });
-      if (!c.drawn) return send(res, 200, { drawn: false });
+      const self = { name: me.name, wish: me.wish, sin: me.sin };
+      if (!c.drawn) return send(res, 200, { drawn: false, me: self, memberCode: me.code || null });
       const v = c.members.find((m) => m.id === c.pairs[me.id]);
-      if (!v) return send(res, 200, { drawn: false });
-      return send(res, 200, { drawn: true, victim: { name: v.name, sin: v.sin, wish: v.wish } });
+      if (!v) return send(res, 200, { drawn: false, me: self, memberCode: me.code || null });
+      return send(res, 200, { drawn: true, me: self, memberCode: me.code || null, victim: { name: v.name, sin: v.sin, wish: v.wish } });
     }
 
     if (p === "/api/coven/pairs" && req.method === "GET") {

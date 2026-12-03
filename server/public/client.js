@@ -74,6 +74,8 @@
   const isAdmin = () => !!admins()[S.code];
   const myToken = () => (members()[S.code] || {}).token || null;
   const myName = () => (members()[S.code] || {}).name || null;
+  const myCode = () => (members()[S.code] || {}).memberCode || null;
+  const myLink = (covenCode, memberCode) => location.origin + "/?code=" + covenCode + "&m=" + memberCode;
 
   const S = { code: null, coven: null, victim: null, victimShown: false, exclSel: new Set(), bazaarSin: "all", expanded: false, pollTimer: null };
 
@@ -112,6 +114,41 @@
   $("#btn-join-code").onclick = joinByCode;
   $("#inp-code").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); joinByCode(); } });
 
+  /* вернуть себя на другом устройстве по личному коду */
+  async function restoreByCode(covenCode, memberCode) {
+    const d = await api("POST", "/api/coven/restore", { code: covenCode, memberCode });
+    const mm = members();
+    mm[covenCode] = { token: d.token, name: d.name, memberCode: d.memberCode };
+    saveMap("ts-members", mm);
+    enterRoom(covenCode);
+    return d;
+  }
+  $("#btn-restore").onclick = async () => {
+    setErr("#err-join", "");
+    const covenCode = $("#inp-code").value.trim().toUpperCase();
+    const memberCode = $("#inp-mycode").value.trim().toUpperCase();
+    if (!/^[A-Z0-9]{4}$/.test(covenCode)) { setErr("#err-join", "Сначала впиши код ковена — 4 символа из приглашения."); return; }
+    if (memberCode.length !== 6) { setErr("#err-join", "Личный код — 6 символов. Он был показан сразу после регистрации."); return; }
+    try { await restoreByCode(covenCode, memberCode); }
+    catch (err) { setErr("#err-join", err.message); }
+  };
+  $("#inp-mycode").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#btn-restore").click(); } });
+
+  /* копирование личной ссылки/кода */
+  $("#btn-copy-mylink").onclick = async () => {
+    const mc = myCode();
+    if (!mc || !S.code) return;
+    const txt = `Моя личная ссылка в ковен «${S.coven ? S.coven.title : S.code}»: ${myLink(S.code, mc)}\nЛичный код: ${mc}. Открыл — и ты снова ты, даже с чужого устройства.`;
+    try { await navigator.clipboard.writeText(txt); $("#btn-copy-mylink").textContent = "скопировано ✓"; setTimeout(() => ($("#btn-copy-mylink").textContent = "скопировать ссылку"), 1600); }
+    catch { prompt("Скопируй ссылку:", txt); }
+  };
+  $("#btn-copy-mycode").onclick = async () => {
+    const mc = myCode();
+    if (!mc) return;
+    try { await navigator.clipboard.writeText(mc); $("#btn-copy-mycode").textContent = "скопировано ✓"; setTimeout(() => ($("#btn-copy-mycode").textContent = "скопировать код"), 1600); }
+    catch { prompt("Скопируй личный код:", mc); }
+  };
+
   function enterRoom(code) {
     S.code = code; S.victim = null; S.victimShown = false; S.exclSel = new Set();
     $("#view-home").hidden = true; $("#view-room").hidden = false;
@@ -141,10 +178,13 @@
       S.coven = c;
       renderRoom();
       if (c.drawn && !wasDrawn) burstFromEl($("#seal"), 18);
-      if (c.drawn && myToken() && !S.victim) {
+      if (myToken() && (!myCode() || (c.drawn && !S.victim))) {
         try {
           const me = await api("GET", "/api/coven/me", null, { code: S.code, token: myToken() });
-          if (me.drawn) { S.victim = me.victim; renderVictim(); }
+          if (me.memberCode && me.memberCode !== myCode()) {
+            const mm = members(); mm[S.code] = Object.assign({}, mm[S.code], { memberCode: me.memberCode }); saveMap("ts-members", mm);
+          }
+          if (me.drawn && me.victim && !S.victim) { S.victim = me.victim; renderVictim(); }
         } catch {}
       }
       if (isAdmin() && c.drawn) {
@@ -187,6 +227,9 @@
     if (imIn) {
       $("#im-name").textContent = me;
       $("#reg-sub").textContent = "Ты в Книге. Отметь, кому тебе не дарить, и жди жеребьёвки.";
+      const mc = myCode();
+      $("#my-code").textContent = mc || "…";
+      $("#my-link").textContent = mc ? myLink(S.code, mc) : "Появится после регистрации — обнови страницу, если не видно.";
       const others = c.members.filter((m) => m.name !== me);
       $("#excl-list").innerHTML = others.length
         ? others.map((m) => `<button type="button" class="chip${S.exclSel.has(m.id) ? " on" : ""}" data-id="${m.id}">${esc(m.name)}</button>`).join("")
@@ -225,7 +268,7 @@
     if (!name) { setErr("#err-reg", "Впиши имя — безымянных котёл не принимает."); return; }
     try {
       const d = await api("POST", "/api/coven/join", { code: S.code, name, sin: $("#reg-sin").value, wish: $("#reg-wish").value.trim() });
-      const mm = members(); mm[S.code] = { token: d.token, name: d.name }; saveMap("ts-members", mm);
+      const mm = members(); mm[S.code] = { token: d.token, name: d.name, memberCode: d.memberCode }; saveMap("ts-members", mm);
       $("#reg-name").value = ""; $("#reg-wish").value = "";
       burstFromEl($("#btn-reg"), 14);
       poll(true);
@@ -381,11 +424,21 @@
   }
   $("#btn-omen-day").onclick = omenDay;
 
-  /* диплинк ?code= */
-  const dc = new URLSearchParams(location.search).get("code");
+  /* диплинк ?code= (и ?m= — личная ссылка для входа с другого устройства) */
+  const params = new URLSearchParams(location.search);
+  const dc = params.get("code");
+  const dm = params.get("m");
   if (dc && /^[A-Za-z0-9]{4}$/.test(dc)) {
     $("#inp-code").value = dc.toUpperCase();
-    joinByCode();
+    if (dm && /^[A-Za-z0-9]{6}$/.test(dm)) {
+      $("#inp-mycode").value = dm.toUpperCase();
+      restoreByCode(dc.toUpperCase(), dm.toUpperCase()).catch((err) => {
+        setErr("#err-join", err.message + " Попробуй ввести личный код вручную.");
+        joinByCode();
+      });
+    } else {
+      joinByCode();
+    }
   }
   renderBazaar();
   omenDay();

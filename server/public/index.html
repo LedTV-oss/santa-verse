@@ -94,6 +94,11 @@
       <label class="field">Код ковена (4 символа)<input id="inp-code" maxlength="4" placeholder="например, KX7Q" style="text-transform:uppercase;letter-spacing:4px;font-weight:800" autocomplete="off"></label>
       <button class="btn bone big" id="btn-join-code" type="button" style="margin-top:10px">Найти ковен</button>
       <p id="err-join" class="error" role="alert" hidden></p>
+      <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px">
+        <p class="micro">Уже вписывался, но зашёл с другого устройства? Введи личный код — он был показан после регистрации.</p>
+        <label class="field">Личный код (6 символов)<input id="inp-mycode" maxlength="6" placeholder="например, KX7Q2A" style="text-transform:uppercase;letter-spacing:4px;font-weight:800" autocomplete="off"></label>
+        <button class="btn ghost big" id="btn-restore" type="button" style="margin-top:10px">Вернуться в ковен</button>
+      </div>
     </section>
   </div>
 </section>
@@ -129,6 +134,11 @@
       <p id="err-reg" class="error" role="alert" hidden style="margin-top:10px"></p>
       <div id="im-in" hidden style="margin-top:12px">
         <p class="omen">Ты в Книге, <b id="im-name"></b>. Жди жеребьёвки — и не пали тайну.</p>
+        <div class="omen-box" style="margin-top:10px">
+          <div class="omen-head"><h3>Вход с другого устройства</h3><div class="omen-btns"><button class="linklike" id="btn-copy-mylink" type="button">скопировать ссылку</button></div></div>
+          <p class="omen" id="my-link" style="word-break:break-all"></p>
+          <p class="micro">Твой личный код: <b id="my-code" style="letter-spacing:3px">…</b> — введи его на главной, если ссылка потерялась. <button class="linklike" id="btn-copy-mycode" type="button">скопировать код</button></p>
+        </div>
         <div class="field" style="margin-top:10px"><label>Кому тебе НЕ дарить <span class="hint">— отметки, жми «Сохранить цепи»</span></label>
         <div id="excl-list" class="chips"></div>
         <div class="master-tools"><button class="btn ghost sm" id="btn-excl" type="button">Сохранить цепи</button>
