@@ -76,9 +76,10 @@ const MIME = {
 };
 
 function send(res, code, body, type = "application/json; charset=utf-8") {
-  const data = typeof body === "string" ? body : JSON.stringify(body);
-  res.writeHead(code, { "Content-Type": type, "Content-Length": Buffer.byteLength(data) });
-  res.end(data);
+  const data = (typeof body === "string" || Buffer.isBuffer(body)) ? body : JSON.stringify(body);
+  const buf = Buffer.isBuffer(data) ? data : Buffer.from(data);
+  res.writeHead(code, { "Content-Type": type, "Content-Length": buf.length });
+  res.end(buf);
 }
 function readBody(req) {
   return new Promise((resolve, reject) => {
