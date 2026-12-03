@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайный Сатана — сетевой ковен</title>
+<meta name="description" content="Сетевой Тайный Сатана: ведущий создаёт ковен с кодом, грешники регистрируются сами. Жеребьёвка на сервере, каждый видит только свою жертву.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230D0705' stroke='%23C1121F' stroke-width='2'/%3E%3Cpath d='M16 6 L23 24 L8 13 H24 L9 24 Z' fill='none' stroke='%23FF5A1F' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-runes" aria-hidden="true">ᚦ ᚱ ᛟ ᚾ ψ Ω Δ β ϟ ‡ † ☠ ♱ 666 ∴ ∵ ⋆ ⁂</div>
+<div class="bg-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bg-vignette" aria-hidden="true"></div>
+<div class="blood-drips" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="souls" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ghost"/></svg><svg viewBox="0 0 24 24"><use href="#i-ghost"/></svg><svg viewBox="0 0 24 24"><use href="#i-ghost"/></svg><svg viewBox="0 0 24 24"><use href="#i-ghost"/></svg></div>
+<div id="fx" class="fx" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4-4 6-4 11a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-4.5-.3 1-1 1.7-2 2 .5-3-1-6.5-1-8.5zM12 22a7 7 0 0 1-7-7c0-5 4-7 4-11 3 2 5 5 5.5 8 1-.5 1.5-1.2 1.8-2.2C17.5 11 19 13 19 15a7 7 0 0 1-7 7z" fill="currentColor"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-6 5 6 4-4v9H3V8zm0 11h18v2H3v-2z" fill="currentColor"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8zm11 1h2a2 2 0 0 1 0 4h-2V9zM7 20h9v1.5H7V20z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5zm-2 0A6 6 0 0 0 11.5 6 6 6 0 0 0 18 14.5z" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7zm0 2C8.5 7 5.5 10 4 12c1.5 2 4.5 5 8 5s6.5-3 8-5c-1.5-2-4.5-5-8-5zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.9 4.2 2.3C13 4.9 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z" fill="currentColor"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 3v8l5-2.5-5-2-5 2 5 2.5V7z" fill="currentColor"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v2a8 8 0 0 1-16 0v-2zm1 3.5A6.5 6.5 0 0 0 12 20a6.5 6.5 0 0 0 7-4.5M8 6c0-2 2-2 2-4 2 1 2 3 0 4m5 0c0-2 2-2 2-4 2 1 2 3 0 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1.5-1.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 9 L34 37 L12.5 20.5 H35.5 L14 37 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-candle" viewBox="0 0 24 40"><path d="M12 2c2 4-3 6-3 10a3 3 0 0 0 6 0c0-1.5-.8-2.5-1.5-3.2-.2.8-.8 1.3-1.5 1.6.4-2.4-.5-5.6 0-8.4z" fill="#FF5A1F"/><rect x="9" y="15" width="6" height="18" rx="2" fill="#EDE0C8"/><rect x="9" y="15" width="6" height="5" rx="2" fill="#C1121F"/><rect x="7" y="33" width="10" height="3" rx="1.5" fill="#3A2620"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C12 2 5 12 5 16a7 7 0 0 0 14 0C19 12 12 2 12 2zm0 5.5c.8 1.5 2.6 4.4 3.6 6.6.5 1.1.8 2 .8 2.9a4.4 4.4 0 0 1-8.8 0c0-.9.3-1.8.8-2.9 1-2.2 2.8-5.1 3.6-6.6z" fill="currentColor"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v11l2.3-1.8 2.2 1.8 2.5-1.8 2.5 1.8 2.2-1.8L19 22V9a7 7 0 0 0-7-7zM9 12a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 9 12zm6 0a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 15 12z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#" id="brand-home">
+    <span class="brand-seal" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="21" fill="none" stroke="#C1121F" stroke-width="2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#E9C46A" stroke-width="1" stroke-dasharray="3 4"/><path d="M24 9 L34 37 L12.5 20.5 H35.5 L14 37 Z" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="2.2" fill="#FF5A1F"/></svg>
+    </span>
+    <span class="brand-text"><strong>Тайный Сатана</strong><small>сетевой ковен · каждый вписывается сам</small></span>
+  </a>
+  <nav class="top-actions">
+    <button class="btn ghost" id="btn-blood" type="button" aria-pressed="false" title="Кровавый режим"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-drop"/></svg><span>Кровавый режим</span></button>
+    <button class="btn ghost" id="btn-rules" type="button">Устав ковена</button>
+  </nav>
+</header>
+
+<div class="ritual" aria-label="Шаги ритуала">
+  <ol>
+    <li id="st1" class="on"><span class="rn">I</span><span class="rt">Ковен <i data-ritual-count>код ковена</i></span></li>
+    <li class="rline" aria-hidden="true"></li>
+    <li id="st2"><span class="rn">II</span><span class="rt">Котёл <i>жеребьёвка</i></span></li>
+    <li class="rline" aria-hidden="true"></li>
+    <li id="st3"><span class="rn">III</span><span class="rt">Жертва <i>тайно</i></span></li>
+  </ol>
+</div>
+
+<!-- ГЛАВНАЯ: создать / войти -->
+<section class="section" id="view-home">
+  <div class="sec-head"><div><p class="kicker">сетевой ритуал</p><h2>Два пути в ад</h2>
+  <p class="sec-lede">Ведущий создаёт ковен и получает код. Грешники заходят по ссылке или коду и вписывают себя сами — ведущий никого не вбивает вручную.</p></div></div>
+  <div class="layout" style="padding:0;max-width:none">
+    <section class="panel cauldron" aria-labelledby="h-create">
+      <div class="panel-head"><p class="kicker">ведущему</p><h2 id="h-create" style="font-size:34px">Создать ковен</h2>
+      <p class="lede small">Придумай название, выбери бюджет — получишь код из 4 символов и ссылку для грешников.</p></div>
+      <label class="field">Название ковена<input id="inp-title" maxlength="60" placeholder="например, Отдел продаж"></label>
+      <div class="circles" role="group" aria-label="Круг ада — бюджет" style="margin-top:10px">
+        <span class="circles-label">Круг ада (бюджет):</span>
+        <label class="circle c0"><input type="radio" name="ncircle" value="0" checked><span><b>I · Лимб</b><i>до 500 ₽</i></span></label>
+        <label class="circle c1"><input type="radio" name="ncircle" value="1"><span><b>II · Чревоугодие</b><i>до 1500 ₽</i></span></label>
+        <label class="circle c2"><input type="radio" name="ncircle" value="2"><span><b>III · Гнев</b><i>без лимита</i></span></label>
+      </div>
+      <button class="btn ember big" id="btn-create" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-flame"/></svg>Сотворить ковен</button>
+      <p id="err-create" class="error" role="alert" hidden></p>
+      <div id="created" hidden>
+        <p class="lede small" style="margin:12px 0 4px">Ковен сотворён! Разошли грешникам:</p>
+        <p class="omen" style="font-size:22px;text-align:center">код: <b id="created-code" style="letter-spacing:6px">––––</b></p>
+        <p class="micro" id="created-link" style="word-break:break-all"></p>
+        <div class="master-tools">
+          <button class="btn bone sm" id="btn-copy-invite" type="button">Скопировать приглашение</button>
+          <button class="btn ember sm" id="btn-enter-admin" type="button">Войти как ведущий</button>
+        </div>
+      </div>
+    </section>
+    <section class="panel grimoire" aria-labelledby="h-join" style="position:static">
+      <div class="panel-head"><p class="kicker">грешнику</p><h2 id="h-join" style="font-size:34px">Войти в ковен</h2>
+      <p class="lede small">Введи код из приглашения — попадёшь в Книгу Грешников.</p></div>
+      <label class="field">Код ковена (4 символа)<input id="inp-code" maxlength="4" placeholder="например, KX7Q" style="text-transform:uppercase;letter-spacing:4px;font-weight:800" autocomplete="off"></label>
+      <button class="btn bone big" id="btn-join-code" type="button" style="margin-top:10px">Найти ковен</button>
+      <p id="err-join" class="error" role="alert" hidden></p>
+    </section>
+  </div>
+</section>
+
+<!-- КОВЕН -->
+<main id="view-room" hidden>
+  <section class="section" style="padding-top:18px">
+    <div class="sec-head"><div><p class="kicker">ковен <span id="room-code" style="letter-spacing:4px"></span></p>
+      <h2 id="room-title">Ковен</h2>
+      <p class="sec-lede" id="room-sub"></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost sm" id="btn-invite2" type="button">Приглашение</button>
+        <button class="btn ghost sm" id="btn-leave-room" type="button">Покинуть</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout" style="padding-top:0">
+    <section class="panel cauldron" aria-labelledby="h-reg">
+      <div class="panel-head deco">
+        <div><p class="kicker">шаг I · впишись сам</p><h2 id="h-reg" style="font-size:36px">Книга Грешников</h2>
+        <p class="lede small" id="reg-sub">Впиши себя — никто за тебя это не сделает. Сатана лентяев не любит.</p></div>
+        <svg viewBox="0 0 24 24" width="64" height="64" class="deco-pot" aria-hidden="true"><use href="#i-pot"/></svg>
+      </div>
+      <form id="reg-form" autocomplete="off">
+        <div class="field"><label for="reg-name">1 · Твоё имя</label>
+        <input id="reg-name" maxlength="30" placeholder="например, Лёха из бухгалтерии" required></div>
+        <div class="field" style="margin-top:10px"><label for="reg-sin">2 · Твой главный грех</label><select id="reg-sin"></select></div>
+        <div class="field" style="margin-top:10px"><label for="reg-wish">3 · Шёпот для твоей Сатаны <span class="hint">— намёк на подарок тебе</span></label>
+        <input id="reg-wish" maxlength="80" placeholder="обожаю острое, ненавижу кружки, размер M…"></div>
+        <button class="btn blood big" id="btn-reg" type="submit" style="margin-top:12px">Вписать себя в Книгу</button>
+      </form>
+      <p id="err-reg" class="error" role="alert" hidden style="margin-top:10px"></p>
+      <div id="im-in" hidden style="margin-top:12px">
+        <p class="omen">Ты в Книге, <b id="im-name"></b>. Жди жеребьёвки — и не пали тайну.</p>
+        <div class="field" style="margin-top:10px"><label>Кому тебе НЕ дарить <span class="hint">— отметки, жми «Сохранить цепи»</span></label>
+        <div id="excl-list" class="chips"></div>
+        <div class="master-tools"><button class="btn ghost sm" id="btn-excl" type="button">Сохранить цепи</button>
+        <button class="linklike danger" id="btn-unreg" type="button">вычеркнуть себя</button></div></div>
+      </div>
+      <div class="book-head"><h2>Грешники <span id="count" class="count">0</span></h2></div>
+      <ul id="list" class="sinners" aria-live="polite"></ul>
+      <p id="empty" class="empty">Пока тихо… Стань первым грешником ковена.</p>
+      <div class="draw-row" id="draw-box" hidden>
+        <p class="kicker">шаг II · только ведущий</p>
+        <button class="btn ember big" id="btn-draw" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-flame"/></svg>Бросить в котёл</button>
+        <p class="micro">Нужно 3+ грешника. Себе не выпадет никто.</p>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel grimoire" aria-labelledby="h-result">
+      <div class="panel-head row"><div>
+        <p class="kicker">шаг III · тайна</p><h2 id="h-result">Моя жертва</h2>
+        <p class="lede small" id="result-sub">До жеребьёвки — только шёпот котла.</p></div>
+        <span class="seal-mini" id="seal" aria-hidden="true">✦</span></div>
+      <div id="boil" class="boil" hidden><div class="pot" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p>Котёл булькает… Сатана тасует души…</p></div>
+      <div id="result-empty" class="result-empty">
+        <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#3a2620" stroke-width="2"/><path d="M60 18 L88 96 L30 52 H90 L32 96 Z" fill="none" stroke="#3a2620" stroke-width="2" stroke-linejoin="round"/></svg>
+        <p><b>Жеребьёвки ещё не было.</b><br>Как только ведущий бросит души в котёл — здесь появится твоя жертва. Страница обновится сама.</p>
+      </div>
+      <div id="result" hidden>
+        <div id="victim-card" class="victim"></div>
+        <div class="omen-box">
+          <div class="omen-head"><h3>Знамение для подарка</h3><div class="omen-btns"><button class="linklike" id="btn-omen" type="button">ещё 3 знамения</button><button class="linklike" id="btn-omen-copy" type="button">скопировать</button></div></div>
+          <div id="omen-list" class="omen-list"></div>
+          <p id="omen-text" class="omen"></p>
+        </div>
+        <div class="wrap-box"><h3>Как вручить, чтобы было смешно</h3><p id="wrap-text" class="micro"></p></div>
+      </div>
+      <div id="pairs-box" hidden style="margin-top:14px">
+        <h3 style="margin:0 0 8px">Все пары <span class="hint micro">— только ведущий</span></h3>
+        <ol id="pairs" class="pairs"></ol>
+      </div>
+      <aside class="borders" aria-label="Границы дозволенного">
+        <h3><svg viewBox="0 0 48 48" width="16" height="16" style="vertical-align:-2px" aria-hidden="true"><use href="#i-seal"/></svg> Границы шабаша</h3>
+        <ul>
+          <li>Дерзко — да. Травля, порча вещей, спойлеры сюрпризов — нет.</li>
+          <li>Никакой пошлости и NSFW.</li>
+          <li>Стоп-слово «туши котёл» — шутка прекращается без обид.</li>
+        </ul>
+      </aside>
+    </section>
+  </div>
+
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 600 24"><path d="M0 12 H250 M350 12 H600" stroke="#3A2620" stroke-width="1"/><g stroke="#C1121F" fill="none" stroke-width="1.4"><circle cx="300" cy="12" r="10"/><path d="M300 4 L304 18 L292 9 H308 L296 18 Z"/></g><g fill="#C1121F"><circle cx="262" cy="12" r="2"/><circle cx="338" cy="12" r="2"/></g></svg></div>
+
+  <section class="section bazaar-sec" id="bazaar">
+    <div class="sec-head"><div><p class="kicker">базар знамений · <span id="bazaar-count"></span></p><h2>Базар: что дарить жертве</h2>
+    <p class="sec-lede">Не знаешь что дарить? Выбери грех жертвы — покажем подходящие пакости.</p></div>
+    <button class="btn ember" id="btn-random-gift" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-flame"/></svg>Мне повезёт в аду</button></div>
+    <div class="omen-day"><div class="omen-day-seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-seal"/></svg></div>
+      <div><p class="kicker">знамение дня</p><p class="omen-day-text" id="omen-day-text">…котёл шепчет…</p></div>
+      <button class="btn ghost sm" id="btn-omen-day" type="button">Другое знамение</button></div>
+    <div class="bazaar-tools"><div class="chips" id="chips" role="group" aria-label="Фильтр по греху"></div>
+      <label class="search">Поиск <input id="gift-search" placeholder="кружка, плед, глинтвейн…" maxlength="40"></label></div>
+    <div id="gift-grid" class="gift-grid"></div>
+    <button class="btn ghost big-centre" id="btn-more" type="button" hidden>Показать весь базар</button>
+    <div class="bazaar-foot"><div class="dare-box"><h3>Безобидная шалость к подарку</h3><p id="dare-text" class="micro">Нажми «Мне повезёт» — подкинем и шалость.</p></div>
+      <div class="wrap-list"><h3>Как упаковать</h3><ul id="wrap-ul"></ul></div></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-seal" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34"><circle cx="24" cy="24" r="21" fill="none" stroke="#C1121F" stroke-width="2"/><path d="M24 9 L34 37 L12.5 20.5 H35.5 L14 37 Z" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linejoin="round"/></svg><span lang="la">PACTUM TACITURNITATIS · НЕ ПАЛИ ТАЙНУ</span></div>
+  <span>Сетевой ковен · жертвы знает только сервер</span>
+  <span class="foot-links"><a href="#" id="foot-home">на главную</a> · <button class="linklike" id="btn-wipe" type="button">забыть мои ключи</button></span>
+</footer>
+
+<dialog id="rules"><article>
+  <p class="kicker">устав ковена № 666</p><h2>Шесть заповедей наоборот</h2>
+  <ol>
+    <li><b>Ведущий создаёт ковен</b> и рассылает код. Остальные вписывают себя сами.</li>
+    <li><b>Минимум — 3 грешника.</b> Двоим Сатана не помощник.</li>
+    <li><b>Себе не выпадешь.</b> Цепочки-исключения учитываются при жеребьёвке.</li>
+    <li><b>Тон — дерзкий, но в рамках.</b> Можно: чёрный юмор, сарказм, подарки-приколы. Нельзя: травля, унижение, порча вещей, пошлость, принуждение к алкоголю.</li>
+    <li><b>Тайна sacred.</b> Сервер показывает каждому только его жертву. Пары целиком видит лишь ведущий.</li>
+    <li><b>Стоп-слово «туши котёл».</b> Шутка прекращается без обид.</li>
+  </ol>
+  <form method="dialog"><button class="btn ember" value="ok">Принимаю. Погнали в ад</button></form>
+</article></dialog>
+
+<dialog id="reveal-modal"><article class="reveal">
+  <div class="reveal-seal" aria-hidden="true"><svg viewBox="0 0 48 48" width="54" height="54"><circle cx="24" cy="24" r="21" fill="none" stroke="#C1121F" stroke-width="2"/><path d="M24 9 L34 37 L12.5 20.5 H35.5 L14 37 Z" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  <p class="reveal-kicker">Сатана изрёк…</p><h2 id="reveal-name">—</h2>
+  <p id="reveal-detail" class="reveal-detail">—</p><p id="reveal-omen" class="reveal-omen">—</p>
+  <form method="dialog" class="reveal-actions"><button class="btn bone" value="ok">Запомнил. Скрыть</button></form>
+  <p class="micro center">Отвернись от чужих глаз. Скрин с именем жертвы = вечное горение в Лимбе.</p>
+</article></dialog>
+
+<script src="gifts.js"></script>
+<script src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Render Blueprint: Санта-Вселенная в один клик.
+# Статика (хаб + 12 вариантов) + Node-сервис ковенов с саморегистрацией.
+services:
+  - type: web
+    name: santa-verse
+    runtime: static
+    buildCommand: echo "static site, nothing to build"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: tayny-satana-coven
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0

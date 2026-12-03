@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайный Кот — мурчательный патруль</title>
+<meta name="description" content="Тайный Кот: коты дарят людям. 3 шага ритуала, жеребьёвка, 60+ подарков из-под дивана. Тепло и по шёрстке.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Neucha&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23141216' stroke='%23E8A94F' stroke-width='2'/%3E%3Ccircle cx='16' cy='18' r='6' fill='none' stroke='%23F2D98C' stroke-width='1.6'/%3E%3Ccircle cx='11' cy='11' r='2.4' fill='%23E8A94F'/%3E%3Ccircle cx='21' cy='11' r='2.4' fill='%23E8A94F'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-runes" aria-hidden="true">МЯУ МУРР ТЫГЫДЫК ✦ ⋆ ⁂ ≋ 〜 ♪ ● ◆</div>
+<div class="bg-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bg-vignette" aria-hidden="true"></div>
+<div class="paws-bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="souls" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ghost"/></svg><svg viewBox="0 0 24 24"><use href="#i-ghost"/></svg><svg viewBox="0 0 24 24"><use href="#i-ghost"/></svg><svg viewBox="0 0 24 24"><use href="#i-ghost"/></svg></div>
+<div id="fx" class="fx" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4-4 6-4 11a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-4.5-.3 1-1 1.7-2 2 .5-3-1-6.5-1-8.5zM12 22a7 7 0 0 1-7-7c0-5 4-7 4-11 3 2 5 5 5.5 8 1-.5 1.5-1.2 1.8-2.2C17.5 11 19 13 19 15a7 7 0 0 1-7 7z" fill="currentColor"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8zm11 1h2a2 2 0 0 1 0 4h-2V9zM7 20h9v1.5H7V20z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5zm-2 0A6 6 0 0 0 11.5 6 6 6 0 0 0 18 14.5z" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7zm0 2C8.5 7 5.5 10 4 12c1.5 2 4.5 5 8 5s6.5-3 8-5c-1.5-2-4.5-5-8-5zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.9 4.2 2.3C13 4.9 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z" fill="currentColor"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v2a8 8 0 0 1-16 0v-2zm1 3.5A6.5 6.5 0 0 0 12 20a6.5 6.5 0 0 0 7-4.5M8 6c0-2 2-2 2-4 2 1 2 3 0 4m5 0c0-2 2-2 2-4 2 1 2 3 0 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1.5-1.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 9 L34 37 L12.5 20.5 H35.5 L14 37 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C12 2 5 12 5 16a7 7 0 0 0 14 0C19 12 12 2 12 2zm0 5.5c.8 1.5 2.6 4.4 3.6 6.6.5 1.1.8 2 .8 2.9a4.4 4.4 0 0 1-8.8 0c0-.9.3-1.8.8-2.9 1-2.2 2.8-5.1 3.6-6.6z" fill="currentColor"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v11l2.3-1.8 2.2 1.8 2.5-1.8 2.5 1.8 2.2-1.8L19 22V9a7 7 0 0 0-7-7zM9 12a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 9 12zm6 0a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 15 12z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-seal" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="21" fill="none" stroke="#C25A6E" stroke-width="2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#F2D98C" stroke-width="1" stroke-dasharray="3 4"/><ellipse cx="24" cy="26" rx="9" ry="7" fill="none" stroke="#E8A94F" stroke-width="2"/><circle cx="19" cy="17" r="2.4" fill="#E8A94F"/><circle cx="29" cy="17" r="2.4" fill="#E8A94F"/></svg>
+    </span>
+    <span class="brand-text"><strong>Тайный Кот</strong><small>мурчательный патруль · смена у батареи</small></span>
+  </a>
+  <nav class="top-actions">
+    <a class="btn ghost" href="#bazaar">Базар мурчаний</a>
+    <a class="btn ghost" href="#sins">7 норовов</a>
+    <button class="btn ghost" id="btn-blood" type="button" aria-pressed="false" title="Ночной тыгидык: больше теней и мурчания"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-moon"/></svg><span>Ночной тыгидык</span></button>
+    <button class="btn ghost" id="btn-rules" type="button">Устав прайда</button>
+    <button class="btn ember" id="btn-draw-top" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-eye"/></svg>Вылезти из-под дивана</button>
+  </nav>
+</header>
+
+<!-- Степпер ритуала: всегда видно, где ты -->
+<div class="ritual" aria-label="Шаги ритуала">
+  <ol>
+    <li id="st1" class="on"><span class="rn">I</span><span class="rt">Прайд <i data-ritual-count>0 котов</i></span></li>
+    <li class="rline" aria-hidden="true"></li>
+    <li id="st2"><span class="rn">II</span><span class="rt">Диван <i>жеребьёвка</i></span></li>
+    <li class="rline" aria-hidden="true"></li>
+    <li id="st3"><span class="rn">III</span><span class="rt">Человек <i>тайно</i></span></li>
+  </ol>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="kicker"><span class="kdot" aria-hidden="true"></span>Коты дарят людям · тайна sacred<span class="kdot" aria-hidden="true"></span></p>
+    <h1>Тайный<br><span>Кот</span></h1>
+    <p class="latin" lang="la">PATRULIA MURMURANS · QUIA HOMINES NOSTRI SUNT</p>
+    <p class="hero-lede">Инверсия Тайного Санты: играют люди в роли котов, а подарки получают их люди. Три шага — и у каждого кота есть свой человек. Тепло, смешно и по шёрстке.</p>
+    <ol class="hero-mini">
+      <li><b>I.</b> Собери 3+ котов →</li>
+      <li><b>II.</b> Вылези из-под дивана →</li>
+      <li><b>III.</b> Узнай человека тайно</li>
+    </ol>
+    <div class="hero-cta">
+      <a href="#cauldron" class="btn ember big2">Собрать прайд <span aria-hidden="true">→</span></a>
+      <a href="#bazaar" class="btn bone">Подглядеть подарки</a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt id="stat-gifts">60+</dt><dd>мурчаний под диваном</dd></div>
+      <div><dt>7</dt><dd>норовов на выбор</dd></div>
+      <div><dt>3</dt><dd>круга-корма бюджета</dd></div>
+      <div><dt>0 ₽</dt><dd>серверов, всё в браузере</dd></div>
+    </dl>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="pent-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="#C25A6E" stroke-width="1" stroke-dasharray="4 6" opacity=".7"/><circle cx="100" cy="100" r="78" fill="none" stroke="#F2D98C" stroke-width="1" opacity=".5"/><path d="M100 30 L150 150 L55 88 H145 L50 150 Z" fill="none" stroke="#E8A94F" stroke-width="1.4" opacity=".8"/></svg></div>
+    <div class="cat-scene">
+      <svg viewBox="0 0 340 300" class="art-svg" role="img" aria-label="Спящий кот-клубок у батареи">
+        <ellipse cx="170" cy="272" rx="120" ry="14" fill="#000" opacity=".5"/>
+        <!-- батарея -->
+        <g opacity=".9">
+          <rect x="30" y="200" width="280" height="52" rx="10" fill="#262231" stroke="#403A52" stroke-width="2"/>
+          <rect x="48" y="208" width="14" height="36" rx="6" fill="#403A52"/>
+          <rect x="72" y="208" width="14" height="36" rx="6" fill="#403A52"/>
+          <rect x="96" y="208" width="14" height="36" rx="6" fill="#403A52"/>
+          <rect x="230" y="208" width="14" height="36" rx="6" fill="#403A52"/>
+          <rect x="254" y="208" width="14" height="36" rx="6" fill="#403A52"/>
+          <rect x="278" y="208" width="14" height="36" rx="6" fill="#403A52"/>
+          <path d="M70 200 q6-14 12 0 M110 200 q6-14 12 0 M235 200 q6-14 12 0 M275 200 q6-14 12 0" stroke="#E8A94F" stroke-width="2.5" fill="none" opacity=".8" class="heat"/>
+        </g>
+        <!-- миска -->
+        <g>
+          <ellipse cx="62" cy="262" rx="30" ry="8" fill="#5E2230" stroke="#C25A6E" stroke-width="2"/>
+          <path d="M32 262 h60 l-8 14 a22 12 0 0 1-44 0 Z" fill="#262231" stroke="#C25A6E" stroke-width="2"/>
+          <ellipse cx="62" cy="262" rx="22" ry="5" fill="#E8A94F" opacity=".85"/>
+          <circle cx="54" cy="261" r="3" fill="#F2D98C"/><circle cx="66" cy="262" r="2.4" fill="#F2D98C"/><circle cx="60" cy="260" r="2" fill="#F2D98C"/>
+        </g>
+        <!-- клубок ниток -->
+        <g class="yarn">
+          <circle cx="282" cy="252" r="24" fill="#C25A6E" stroke="#5E2230" stroke-width="2"/>
+          <path d="M260 244 q22-10 44 0 M259 252 q23-10 46 0 M261 260 q21-9 42 0" stroke="#F1E9DC" stroke-width="1.6" fill="none" opacity=".85"/>
+          <path d="M282 252 q-30 14-52 8" stroke="#C25A6E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- кот-клубок -->
+        <g class="cat-breathe">
+          <ellipse cx="170" cy="200" rx="78" ry="58" fill="#2E2838" stroke="#403A52" stroke-width="2.5"/>
+          <ellipse cx="170" cy="212" rx="58" ry="40" fill="#38304A"/>
+          <path d="M120 190 q30-26 62-24 q34 2 56 26" stroke="#4A4258" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>
+          <path d="M128 210 q20-14 44-13 q26 1 42 14" stroke="#4A4258" stroke-width="2.5" fill="none" opacity=".7" stroke-linecap="round"/>
+          <!-- уши -->
+          <path d="M112 162 L100 132 L128 148 Z" fill="#2E2838" stroke="#403A52" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M228 162 L240 132 L212 148 Z" fill="#2E2838" stroke="#403A52" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M110 156 L104 140 L121 149 Z" fill="#E39BB0" opacity=".9"/>
+          <path d="M230 156 L236 140 L219 149 Z" fill="#E39BB0" opacity=".9"/>
+          <!-- закрытые глаза -->
+          <path d="M132 182 q10 8 20 0" stroke="#F1E9DC" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M188 182 q10 8 20 0" stroke="#F1E9DC" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M166 196 q4 4 8 0" stroke="#E39BB0" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- лапы -->
+          <ellipse cx="142" cy="246" rx="16" ry="10" fill="#2E2838" stroke="#403A52" stroke-width="2"/>
+          <ellipse cx="198" cy="246" rx="16" ry="10" fill="#2E2838" stroke="#403A52" stroke-width="2"/>
+          <circle cx="138" cy="245" r="2" fill="#E39BB0"/><circle cx="144" cy="244" r="2" fill="#E39BB0"/><circle cx="194" cy="245" r="2" fill="#E39BB0"/><circle cx="200" cy="244" r="2" fill="#E39BB0"/>
+          <!-- хвост: запоминающаяся деталь — дёргается во сне -->
+          <g class="cat-tail">
+            <path d="M238 220 q44 6 30-30 q-8-20-30-22" stroke="#2E2838" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <path d="M238 220 q44 6 30-30 q-8-20-30-22" stroke="#38304A" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <path d="M252 232 q12 2 18-2 M258 214 q10-1 14-6" stroke="#4A4258" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="256" cy="168" r="9" fill="#E8A94F"/>
+          </g>
+          <!-- мурчание -->
+          <g class="purr" fill="#F2D98C">
+            <text x="248" y="120" font-size="16">〜</text>
+            <text x="262" y="100" font-size="13">〜</text>
+            <text x="274" y="82" font-size="11">〜</text>
+          </g>
+          <g class="zzz" fill="#B4A9C2">
+            <text x="96" y="110" font-size="20">z</text>
+            <text x="82" y="92" font-size="15">z</text>
+            <text x="70" y="76" font-size="12">z</text>
+          </g>
+        </g>
+        <!-- следы лап -->
+        <g fill="#403A52" opacity=".9">
+          <g transform="translate(38 150) rotate(-18)"><ellipse cx="0" cy="0" rx="6" ry="5"/><circle cx="-7" cy="-8" r="2.4"/><circle cx="-2.5" cy="-10" r="2.4"/><circle cx="2.5" cy="-10" r="2.4"/><circle cx="7" cy="-8" r="2.4"/></g>
+          <g transform="translate(300 150) rotate(18)" opacity=".7"><ellipse cx="0" cy="0" rx="6" ry="5"/><circle cx="-7" cy="-8" r="2.4"/><circle cx="-2.5" cy="-10" r="2.4"/><circle cx="2.5" cy="-10" r="2.4"/><circle cx="7" cy="-8" r="2.4"/></g>
+          <g transform="translate(310 190) rotate(24)" opacity=".5"><ellipse cx="0" cy="0" rx="5" ry="4.4"/><circle cx="-6" cy="-7" r="2"/><circle cx="-2" cy="-9" r="2"/><circle cx="2" cy="-9" r="2"/><circle cx="6" cy="-7" r="2"/></g>
+        </g>
+      </svg>
+      <div class="wax"><span>печать<br>прайда</span></div>
+      <div class="art-badges"><span class="badge">без травли</span><span class="badge">без NSFW</span><span class="badge">тайна sacred</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>МЯУ · МУРР · ТЫГЫДЫК · ПО ШЁРСТКЕ · ТАЙНА SACRED · НЕ БУДИ КОТА ·&nbsp;</span><span>МЯУ · МУРР · ТЫГЫДЫК · ПО ШЁРСТКЕ · ТАЙНА SACRED · НЕ БУДИ КОТА ·&nbsp;</span></div></div>
+
+<!-- КАК ПОЛЬЗОВАТЬСЯ -->
+<section class="section steps-sec" id="how">
+  <div class="sec-head"><div><p class="kicker">прочти за 20 секунд</p><h2>Ритуал в трёх шагах</h2><p class="sec-lede">Играют люди в роли котов, подарки получают их люди. Иди сверху вниз — степпер наверху подсвечивает, где ты.</p></div></div>
+  <ol class="steps">
+    <li><span class="step-n">I</span><div><h3>Собери прайд</h3><p>Впиши <b>3+ котов</b> ниже. Каждому — норов и шёпот (намёк на подарок человеку). Парам поставь ⛓ цепочку, чтобы не выпали друг другу.</p></div><svg viewBox="0 0 24 24" class="step-ic"><use href="#i-pot"/></svg></li>
+    <li><span class="step-n">II</span><div><h3>Вылези из-под дивана</h3><p>Выбери <b>Круг корма</b> = бюджет. Жми большую кнопку. Диван тасует так, что <b>себе не выпадет никто</b>.</p></div><svg viewBox="0 0 24 24" class="step-ic"><use href="#i-eye"/></svg></li>
+    <li><span class="step-n">III</span><div><h3>Узнай человека тайно</h3><p>Выбери своё имя в Гримуаре, смотри <b>только своего</b> человека. Возьми мурчание с базара, упакуй с приколом.</p></div><svg viewBox="0 0 24 24" class="step-ic"><use href="#i-heart"/></svg></li>
+  </ol>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 600 24"><path d="M0 12 H250 M350 12 H600" stroke="#403A52" stroke-width="1"/><g stroke="#C25A6E" fill="none" stroke-width="1.4"><circle cx="300" cy="12" r="10"/><path d="M300 4 L304 18 L292 9 H308 L296 18 Z"/></g><g fill="#C25A6E"><circle cx="262" cy="12" r="2"/><circle cx="338" cy="12" r="2"/></g></svg></div>
+
+<!-- 7 НОРОВОВ -->
+<section class="section sins-sec" id="sins">
+  <div class="sec-head">
+    <div><p class="kicker">вместо вишлиста</p><h2>Семь норовов — семь полок базара</h2>
+    <p class="sec-lede">Норов = характер кота. Жми на карту норова — базар внизу сам отфильтруется. У каждого норова своя печать и цвет.</p></div>
+    <div class="sec-count" id="sin-total">60+ мурчаний</div>
+  </div>
+  <div class="sin-grid" id="sin-grid"></div>
+</section>
+
+<main class="layout" id="cauldron">
+  <section class="panel cauldron" aria-labelledby="h-cauldron">
+    <div class="panel-head deco">
+      <div><p class="kicker">шаг I · прайд</p><h1 id="h-cauldron">Диван Случая</h1>
+      <p class="lede">Добавь котов — диван сам решит, кто чей человек. <b>1.</b> имя → <b>2.</b> норов → <b>3.</b> шёпот → <b>4.</b> «Вписать в Книгу».</p></div>
+      <svg viewBox="0 0 24 24" width="72" height="72" class="deco-pot" aria-hidden="true"><use href="#i-pot"/></svg>
+    </div>
+
+    <div class="circles" role="group" aria-label="Круг корма — бюджет">
+      <span class="circles-label">Круг корма (бюджет) — фильтрует и мурчания:</span>
+      <label class="circle c0"><input type="radio" name="circle" value="0" checked><span><b>I · Миска</b><i>до 500 ₽ · тёплые мелочи</i></span></label>
+      <label class="circle c1"><input type="radio" name="circle" value="1"><span><b>II · Лежанка</b><i>до 1500 ₽ · с размахом</i></span></label>
+      <label class="circle c2"><input type="radio" name="circle" value="2"><span><b>III · Счастье</b><i>без лимита · кошачье счастье</i></span></label>
+    </div>
+
+    <form id="add-form" class="add-form" autocomplete="off">
+      <div class="field">
+        <label for="inp-name">1 · Имя кота</label>
+        <input id="inp-name" name="name" maxlength="30" placeholder="например, Барсик из бухгалтерии" required>
+      </div>
+      <div class="field">
+        <label for="inp-sin">2 · Главный норов</label>
+        <select id="inp-sin" name="sin"></select>
+      </div>
+      <div class="field">
+        <label for="inp-wish">3 · Шёпот кота <span class="hint">— намёк на подарок человеку</span></label>
+        <input id="inp-wish" name="wish" maxlength="80" placeholder="любит чай, мёрзнет, размер M…">
+      </div>
+      <button class="btn blood btn-add" type="submit">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        4 · Вписать в Книгу
+      </button>
+    </form>
+
+    <div class="book-head">
+      <h2>Книга Прайда <span id="count" class="count">0</span></h2>
+      <div class="book-tools">
+        <button class="linklike" id="btn-demo" type="button">призвать демо-прайд</button>
+        <button class="linklike danger" id="btn-clear" type="button">распустить всех</button>
+      </div>
+    </div>
+    <ul id="list" class="sinners" aria-live="polite"></ul>
+    <p id="empty" class="empty">Пока тихо… Под диваном пусто. Впиши хотя бы <b>трёх котов</b> — пример выше, за 30 секунд. Или жми «призвать демо-прайд».</p>
+
+    <div class="draw-row">
+      <p class="kicker">шаг II · жеребьёвка</p>
+      <button class="btn ember big" id="btn-draw" type="button" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#i-eye"/></svg>Вылезти из-под дивана</button>
+      <p class="micro">Нужно 3+ кота. Себе не выпадешь. Цепочка <svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px" aria-hidden="true"><use href="#i-chain"/></svg> в списке — «этим двоим не дарить друг другу».</p>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel grimoire" aria-labelledby="h-result">
+    <div class="panel-head row">
+      <div>
+        <p class="kicker">шаг III · тайна</p>
+        <h2 id="h-result">Гримуар Жеребьёвки</h2>
+        <p class="lede small" id="result-sub">Здесь появятся следы. До жеребьёвки — только мурчание дивана.</p>
+      </div>
+      <span class="seal-mini" id="seal" aria-hidden="true">✦</span>
+    </div>
+
+    <div id="boil" class="boil" hidden>
+      <div class="pot" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p>Диван шуршит… Кот тасует людей…</p>
+    </div>
+
+    <div id="result-empty" class="result-empty">
+      <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#403a52" stroke-width="2"/><ellipse cx="60" cy="66" rx="26" ry="20" fill="none" stroke="#403a52" stroke-width="2"/><circle cx="42" cy="42" r="6" fill="none" stroke="#403a52" stroke-width="2"/><circle cx="78" cy="42" r="6" fill="none" stroke="#403a52" stroke-width="2"/></svg>
+      <p><b>Жеребьёвки ещё не было.</b><br>Слева собери прайд и нажми «Вылезти из-под дивана». Каждый кот получит ровно одного человека.</p>
+      <div class="how-mini"><span><b>1</b> впиши котов</span><span><b>2</b> вылези из-под дивана</span><span><b>3</b> узнай человека тайно</span></div>
+    </div>
+
+    <div id="result" hidden>
+      <div class="tabs" role="tablist" aria-label="Режим просмотра">
+        <button role="tab" aria-selected="true" class="tab active" id="tab-secret" type="button">Тайно: узнай человека</button>
+        <button role="tab" aria-selected="false" class="tab" id="tab-master" type="button">Ведущему: все пары</button>
+      </div>
+      <div id="pane-secret">
+        <label class="field">Кто вопрошает? <span class="hint">выбери себя — чужое не смотри</span>
+          <select id="sel-me"></select>
+        </label>
+        <button class="btn bone" id="btn-reveal" type="button">Показать моего человека</button>
+        <div id="victim-card" class="victim" hidden></div>
+        <div class="omen-box">
+          <div class="omen-head"><h3>Мурчание для подарка</h3><div class="omen-btns"><button class="linklike" id="btn-omen" type="button">ещё 3 мурчания</button><button class="linklike" id="btn-omen-copy" type="button">скопировать</button></div></div>
+          <div id="omen-list" class="omen-list"></div>
+          <p id="omen-text" class="omen">Нажми «Показать моего человека» — диван подкинет сразу 3 тёплые идеи под норов и бюджет.</p>
+        </div>
+        <div class="wrap-box"><h3>Как вручить, чтобы было тепло</h3><p id="wrap-text" class="micro">Нажми «показать человека» — приложим способ вручения.</p></div>
+      </div>
+      <div id="pane-master" hidden>
+        <ol id="pairs" class="pairs"></ol>
+        <div class="master-tools">
+          <button class="btn ghost sm" id="btn-copy" type="button">Скопировать приглашение</button>
+          <button class="btn ghost sm" id="btn-print" type="button">Печать грамот</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="borders" aria-label="Границы дозволенного">
+      <h3><svg viewBox="0 0 48 48" width="16" height="16" style="vertical-align:-2px" aria-hidden="true"><use href="#i-seal"/></svg> Границы прайда</h3>
+      <ul>
+        <li>Тепло — да. Травля, порча вещей, спойлеры сюрпризов — нет.</li>
+        <li>Никакой пошлости и NSFW. Играют и приличные коты.</li>
+        <li>Подарок — до бюджета круга. Обидел — откупаешься сметаной.</li>
+        <li>Стоп-слово «по шёрстке» — шутка прекращается без обид.</li>
+      </ul>
+    </aside>
+  </section>
+</main>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 600 24"><path d="M0 12 H250 M350 12 H600" stroke="#403A52" stroke-width="1"/><g stroke="#C25A6E" fill="none" stroke-width="1.4"><circle cx="300" cy="12" r="10"/><path d="M300 4 L304 18 L292 9 H308 L296 18 Z"/></g><g fill="#C25A6E"><circle cx="262" cy="12" r="2"/><circle cx="338" cy="12" r="2"/></g></svg></div>
+
+<!-- БАЗАР -->
+<section class="section bazaar-sec" id="bazaar">
+  <div class="sec-head">
+    <div><p class="kicker">базар мурчаний · <span id="bazaar-count"></span></p><h2>Базар: что дарить человеку</h2>
+    <p class="sec-lede">Не знаешь что дарить? Выбери норов кота — покажем подходящие подарки из-под дивана. Всё тёплое и безобидное.</p></div>
+    <button class="btn ember" id="btn-random-gift" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-eye"/></svg>Мне повезёт у батареи</button>
+  </div>
+  <div class="omen-day" id="omen-day">
+    <div class="omen-day-seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-seal"/></svg></div>
+    <div><p class="kicker">мурчание дня</p><p class="omen-day-text" id="omen-day-text">…кот мурчит…</p></div>
+    <button class="btn ghost sm" id="btn-omen-day" type="button">Другое мурчание</button>
+  </div>
+  <div class="bazaar-tools">
+    <div class="chips" id="chips" role="group" aria-label="Фильтр по норову"></div>
+    <label class="search">Поиск <input id="gift-search" placeholder="носки, кружка, плед…" maxlength="40"></label>
+  </div>
+  <div id="gift-grid" class="gift-grid"></div>
+  <button class="btn ghost big-centre" id="btn-more" type="button" hidden>Показать весь базар</button>
+  <div class="bazaar-foot">
+    <div class="dare-box"><h3>Безобидная шалость к подарку</h3><p id="dare-text" class="micro">Нажми «Мне повезёт» — подкинем и шалость.</p></div>
+    <div class="wrap-list"><h3>Как упаковать</h3><ul id="wrap-ul"></ul></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-seal" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34"><circle cx="24" cy="24" r="21" fill="none" stroke="#C25A6E" stroke-width="2"/><ellipse cx="24" cy="26" rx="9" ry="7" fill="none" stroke="#E8A94F" stroke-width="2"/></svg><span lang="la">PACTUM MURMURIS · НЕ ПАЛИ ТАЙНУ</span></div>
+  <span>Сделано у батареи · данные живут только в твоём браузере</span>
+  <span class="foot-links"><a href="#top">наверх</a> · <button class="linklike" id="btn-wipe" type="button">забыть всё</button></span>
+</footer>
+
+<dialog id="rules">
+  <article>
+    <p class="kicker">устав прайда · смена у батареи</p>
+    <h2>Шесть заповедей прайда</h2>
+    <ol>
+      <li><b>Это инверсия Санты.</b> Механика та же: каждому выпадает один человек для подарка. Отличие — коты дарят людям, норовы вместо вишлистов.</li>
+      <li><b>Минимум — 3 кота.</b> Двоим диван не помощник.</li>
+      <li><b>Себе не выпадешь.</b> Цепочки-исключения учитываются при жеребьёвке.</li>
+      <li><b>Тон — тёплый, но с коготками.</b> Можно: мурчание, дружеский роаст, подарки-приколы. Нельзя: травля, унижение, порча вещей, страх и боль, пошлость, принуждение к алкоголю.</li>
+      <li><b>Тайна sacred.</b> Не пали, чей ты Кот. «Ведущему» — только организатору.</li>
+      <li><b>Стоп-слово «по шёрстке».</b> Шутка прекращается без обид. Обидел — откупаешься сметаной.</li>
+    </ol>
+    <form method="dialog"><button class="btn ember" value="ok">Принимаю. Мурчать</button></form>
+  </article>
+</dialog>
+
+<dialog id="reveal-modal">
+  <article class="reveal">
+    <div class="reveal-seal" aria-hidden="true"><svg viewBox="0 0 48 48" width="54" height="54"><circle cx="24" cy="24" r="21" fill="none" stroke="#C25A6E" stroke-width="2"/><ellipse cx="24" cy="26" rx="9" ry="7" fill="none" stroke="#E8A94F" stroke-width="2"/></svg></div>
+    <p class="reveal-kicker">Кот промурчал…</p>
+    <h2 id="reveal-name">—</h2>
+    <p id="reveal-detail" class="reveal-detail">—</p>
+    <p id="reveal-omen" class="reveal-omen">—</p>
+    <form method="dialog" class="reveal-actions"><button class="btn bone" value="ok">Запомнил. Скрыть</button></form>
+    <p class="micro center">Отвернись от чужих глаз. Скрин с именем человека = спать у входной двери.</p>
+  </article>
+</dialog>
+
+<script src="gifts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

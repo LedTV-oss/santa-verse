@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Санта-Бюрократ — министерство новогодних чудес</title>
+<meta name="description" content="Санта-Бюрократ: Тайный Санта по форме. 3 шага, жеребьёвка, склад подарков. Тёпло, по-деловому, всё по регламенту.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2314161C' stroke='%23B03A2E' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23E8A94F' font-family='sans-serif'%3E★%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-runes" aria-hidden="true">§ ¶ № ★ ФОРМА ПЕЧАТЬ РЕЕСТР СОГЛАСОВАНО ДЕЛО №13 ★ § ¶ №</div>
+<div class="bg-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bg-vignette" aria-hidden="true"></div>
+<div class="blood-drips" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="souls" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-seal"/></svg><svg viewBox="0 0 24 24"><use href="#i-seal"/></svg><svg viewBox="0 0 24 24"><use href="#i-seal"/></svg><svg viewBox="0 0 24 24"><use href="#i-seal"/></svg></div>
+<div id="fx" class="fx" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4-4 6-4 11a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-4.5-.3 1-1 1.7-2 2 .5-3-1-6.5-1-8.5zM12 22a7 7 0 0 1-7-7c0-5 4-7 4-11 3 2 5 5 5.5 8 1-.5 1.5-1.2 1.8-2.2C17.5 11 19 13 19 15a7 7 0 0 1-7 7z" fill="currentColor"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-6 5 6 4-4v9H3V8zm0 11h18v2H3v-2z" fill="currentColor"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8zm11 1h2a2 2 0 0 1 0 4h-2V9zM7 20h9v1.5H7V20z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5zm-2 0A6 6 0 0 0 11.5 6 6 6 0 0 0 18 14.5z" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7zm0 2C8.5 7 5.5 10 4 12c1.5 2 4.5 5 8 5s6.5-3 8-5c-1.5-2-4.5-5-8-5zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.9 4.2 2.3C13 4.9 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z" fill="currentColor"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 3v8l5-2.5-5-2-5 2 5 2.5V7z" fill="currentColor"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v2a8 8 0 0 1-16 0v-2zm1 3.5A6.5 6.5 0 0 0 12 20a6.5 6.5 0 0 0 7-4.5M8 6c0-2 2-2 2-4 2 1 2 3 0 4m5 0c0-2 2-2 2-4 2 1 2 3 0 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1.5-1.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><text x="24" y="32" text-anchor="middle" font-size="22" fill="currentColor" font-family="sans-serif">★</text></symbol>
+    <symbol id="i-candle" viewBox="0 0 24 40"><path d="M12 2c2 4-3 6-3 10a3 3 0 0 0 6 0c0-1.5-.8-2.5-1.5-3.2-.2.8-.8 1.3-1.5 1.6.4-2.4-.5-5.6 0-8.4z" fill="#E8A94F"/><rect x="9" y="15" width="6" height="18" rx="2" fill="#EFE9D8"/><rect x="9" y="15" width="6" height="5" rx="2" fill="#B03A2E"/><rect x="7" y="33" width="10" height="3" rx="1.5" fill="#3A4152"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C12 2 5 12 5 16a7 7 0 0 0 14 0C19 12 12 2 12 2zm0 5.5c.8 1.5 2.6 4.4 3.6 6.6.5 1.1.8 2 .8 2.9a4.4 4.4 0 0 1-8.8 0c0-.9.3-1.8.8-2.9 1-2.2 2.8-5.1 3.6-6.6z" fill="currentColor"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v11l2.3-1.8 2.2 1.8 2.5-1.8 2.5 1.8 2.2-1.8L19 22V9a7 7 0 0 0-7-7zM9 12a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 9 12zm6 0a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 15 12z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-seal" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="21" fill="none" stroke="#B03A2E" stroke-width="2"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#E9C46A" stroke-width="1" stroke-dasharray="3 4"/><text x="24" y="32" text-anchor="middle" font-size="20" fill="#E8A94F">★</text></svg>
+    </span>
+    <span class="brand-text"><strong>Санта-Бюрократ</strong><small>министерство новогодних чудес · окно № 13</small></span>
+  </a>
+  <nav class="top-actions">
+    <a class="btn ghost" href="#bazaar">Склад резолюций</a>
+    <a class="btn ghost" href="#sins">7 отделов</a>
+    <button class="btn ghost" id="btn-blood" type="button" aria-pressed="false" title="Срочный режим: больше печатей и чернил"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#i-drop"/></svg><span>Срочный режим</span></button>
+    <button class="btn ghost" id="btn-rules" type="button">Регламент</button>
+    <button class="btn ember" id="btn-draw-top" type="button"><svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><use href="#i-seal"/></svg>Поставить печать</button>
+  </nav>
+</header>
+
+<!-- Степпер приёма: всегда видно, где ты -->
+<div class="ritual" aria-label="Шаги приёма">
+  <ol>
+    <li id="st1" class="on"><span class="rn">I</span><span class="rt">Отдел <i data-ritual-count>0 заявителей</i></span></li>
+    <li class="rline" aria-hidden="true"></li>
+    <li id="st2"><span class="rn">II</span><span class="rt">Печать <i>жеребьёвка</i></span></li>
+    <li class="rline" aria-hidden="true"></li>
+    <li id="st3"><span class="rn">III</span><span class="rt">Получатель <i>тайно</i></span></li>
+  </ol>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="kicker"><span class="kdot" aria-hidden="true"></span>Министерство новогодних чудес · окно № 13<span class="kdot" aria-hidden="true"></span></p>
+    <h1>Санта-<br><span>Бюрократ</span></h1>
+    <p class="latin" lang="la">MINISTERIUM MIRACULORUM · FENESTRA XIII</p>
+    <p class="hero-lede">Тот же обмен подарками, только по форме: три шага — и у каждого заявителя есть свой получатель. Тёпло, по-деловому и строго по регламенту.</p>
+    <ol class="hero-mini">
+      <li><b>I.</b> Впиши 3+ заявителей →</li>
+      <li><b>II.</b> Поставь печать →</li>
+      <li><b>III.</b> Узнай получателя тайно</li>
+    </ol>
+    <div class="hero-cta">
+      <a href="#cauldron" class="btn ember big2">Открыть окно № 13 <span aria-hidden="true">→</span></a>
+      <a href="#bazaar" class="btn bone">Заглянуть на склад</a>
+    </div>
+    <dl class="hero-stats" id="hero-stats">
+      <div><dt id="stat-gifts">68+</dt><dd>резолюций на складе</dd></div>
+      <div><dt>7</dt><dd>отделов на выбор</dd></div>
+      <div><dt>3</dt><dd>круга-бюджета</dd></div>
+      <div><dt>0 ₽</dt><dd>серверов, всё в браузере</dd></div>
+    </dl>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="pent-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="#B03A2E" stroke-width="1" stroke-dasharray="4 6" opacity=".7"/><circle cx="100" cy="100" r="78" fill="none" stroke="#E9C46A" stroke-width="1" opacity=".5"/><text x="100" y="112" text-anchor="middle" font-size="34" fill="#B03A2E" opacity=".5">★</text></svg></div>
+    <div class="candles"><svg viewBox="0 0 24 40" class="cnd"><use href="#i-candle"/></svg><svg viewBox="0 0 24 40" class="cnd tall"><use href="#i-candle"/></svg><svg viewBox="0 0 24 40" class="cnd"><use href="#i-candle"/></svg></div>
+    <div class="cauldron-art">
+      <svg viewBox="0 0 320 300" class="art-svg">
+        <ellipse cx="160" cy="272" rx="110" ry="14" fill="#000" opacity=".5"/>
+        <!-- стопка папок -->
+        <g class="folders">
+          <rect x="70" y="200" width="180" height="52" rx="6" fill="#232733" stroke="#3A4152" stroke-width="2"/>
+          <rect x="82" y="212" width="90" height="12" rx="3" fill="#EFE9D8" opacity=".85"/>
+          <text x="90" y="221" font-size="9" fill="#14161C" font-family="Manrope, sans-serif">РЕЕСТР</text>
+          <rect x="78" y="160" width="180" height="52" rx="6" fill="#1C1F28" stroke="#E8A94F" stroke-width="2"/>
+          <rect x="90" y="172" width="110" height="12" rx="3" fill="#E9C46A" opacity=".9"/>
+          <text x="98" y="181" font-size="9" fill="#14161C" font-family="Manrope, sans-serif">ФОРМА 1-А</text>
+          <rect x="70" y="120" width="180" height="52" rx="6" fill="#232733" stroke="#3A4152" stroke-width="2"/>
+          <rect x="82" y="132" width="80" height="12" rx="3" fill="#9BC8A8" opacity=".9"/>
+          <text x="90" y="141" font-size="9" fill="#14161C" font-family="Manrope, sans-serif">ДЕЛО № 13</text>
+          <!-- скрепки -->
+          <g stroke="#E8A94F" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M228 128 c10 0 10 18 0 18 h-14 c-12 0 -12 -26 2 -26 h10"/>
+            <path d="M92 208 c-10 0 -10 -18 0 -18 h14 c12 0 12 26 -2 26 h-10"/>
+          </g>
+        </g>
+        <!-- чернильница с пером -->
+        <g class="inkpot">
+          <rect x="238" y="212" width="44" height="44" rx="8" fill="#14161C" stroke="#7FA6C9" stroke-width="2"/>
+          <ellipse cx="260" cy="216" rx="14" ry="5" fill="#0A0C10" stroke="#7FA6C9" stroke-width="1.5"/>
+          <ellipse cx="260" cy="216" rx="8" ry="3" fill="#5E1F1A"/>
+          <path d="M262 214 L292 150 L296 152 L266 216 Z" fill="#EFE9D8" stroke="#3A4152" stroke-width="1.5"/>
+          <path d="M292 150 l6 -8" stroke="#EFE9D8" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- печать ОДОБРЕНО -->
+        <g class="stamp">
+          <g transform="translate(120,86) rotate(-12)">
+            <circle cx="0" cy="0" r="44" fill="none" stroke="#B03A2E" stroke-width="5"/>
+            <circle cx="0" cy="0" r="34" fill="none" stroke="#B03A2E" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="0" y="7" text-anchor="middle" font-size="17" font-weight="800" fill="#B03A2E" font-family="Manrope, sans-serif">ОДОБРЕНО</text>
+            <text x="0" y="-14" text-anchor="middle" font-size="16" fill="#B03A2E">★</text>
+          </g>
+          <rect x="112" y="20" width="16" height="34" rx="6" fill="#3A4152"/>
+        </g>
+        <g class="paper-float" fill="#EFE9D8" opacity=".8">
+          <rect x="60" y="60" width="26" height="34" rx="2" transform="rotate(-10 60 60)"/>
+          <rect x="240" y="50" width="22" height="30" rx="2" transform="rotate(12 240 50)"/>
+        </g>
+      </svg>
+      <div class="wax"><span>окно<br>№ 13</span></div>
+      <div class="art-badges"><span class="badge">без травли</span><span class="badge">тайна sacred</span><span class="badge">всё по форме</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>ПЕЧАТЬ · ФОРМА · РЕЕСТР · СОГЛАСОВАНО · ТАЙНА SACRED · ПРИЁМ ОКОНЧЕН ·&nbsp;</span><span>ПЕЧАТЬ · ФОРМА · РЕЕСТР · СОГЛАСОВАНО · ТАЙНА SACRED · ПРИЁМ ОКОНЧЕН ·&nbsp;</span></div></div>
+
+<!-- КАК ПОЛЬЗОВАТЬСЯ -->
+<section class="section steps-sec" id="how">
+  <div class="sec-head"><div><p class="kicker">прочти за 20 секунд</p><h2>Приём в трёх шагах</h2><p class="sec-lede">Всё как у Санты, только по регламенту. Иди сверху вниз — заблудиться негде: степпер наверху подсвечивает, где ты.</p></div></div>
+  <ol class="steps">
+    <li><span class="step-n">I</span><div><h3>Собери отдел</h3><p>Впиши <b>3+ заявителей</b> ниже. Каждому — добродетель и пометку (намёк на подарок). Парам поставь ⛓ цепочку, чтобы не выпали друг другу.</p></div><svg viewBox="0 0 24 24" class="step-ic"><use href="#i-pot"/></svg></li>
+    <li><span class="step-n">II</span><div><h3>Поставь печать</h3><p>Выбери <b>Круг</b> = бюджет. Жми большую кнопку. Печать тасует так, что <b>себе не выпадет никто</b>.</p></div><svg viewBox="0 0 24 24" class="step-ic"><use href="#i-seal"/></svg></li>
+    <li><span class="step-n">III</span><div><h3>Узнай получателя тайно</h3><p>Выбери своё имя в Протоколе, смотри <b>только своего</b> получателя. Возьми резолюцию со склада, упакуй по форме.</p></div><svg viewBox="0 0 24 24" class="step-ic"><use href="#i-eye"/></svg></li>
+  </ol>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 600 24"><path d="M0 12 H250 M350 12 H600" stroke="#3A4152" stroke-width="1"/><g stroke="#B03A2E" fill="none" stroke-width="1.4"><circle cx="300" cy="12" r="10"/><text x="300" y="16" text-anchor="middle" font-size="10" fill="#B03A2E">★</text></g><g fill="#B03A2E"><circle cx="262" cy="12" r="2"/><circle cx="338" cy="12" r="2"/></g></svg></div>
+
+<!-- 7 ОТДЕЛОВ -->
+<section class="section sins-sec" id="sins">
+  <div class="sec-head">
+    <div><p class="kicker">вместо вишлиста</p><h2>Семь отделов — семь полок склада</h2>
+    <p class="sec-lede">Добродетель = характер получателя. Жми на карту отдела — склад внизу сам отфильтруется. У каждого отдела своя печать и цвет.</p></div>
+    <div class="sec-count" id="sin-total">68 резолюций</div>
+  </div>
+  <div class="sin-grid" id="sin-grid"></div>
+</section>
+
+<main class="layout" id="cauldron">
+  <section class="panel cauldron" aria-labelledby="h-cauldron">
+    <div class="panel-head deco">
+      <div><p class="kicker">шаг I · отдел</p><h1 id="h-cauldron">Окно № 13</h1>
+      <p class="lede">Добавь заявителей — министерство само решит, кто чей получатель. <b>1.</b> имя → <b>2.</b> добродетель → <b>3.</b> пометка → <b>4.</b> «Внести в реестр».</p></div>
+      <svg viewBox="0 0 24 24" width="72" height="72" class="deco-pot" aria-hidden="true"><use href="#i-pot"/></svg>
+    </div>
+
+    <div class="circles" role="group" aria-label="Круг — бюджет">
+      <span class="circles-label">Круг (бюджет) — фильтрует и резолюции:</span>
+      <label class="circle c0"><input type="radio" name="circle" value="0" checked><span><b>I · Форма 1-А</b><i>до 500 ₽ · канцелярия и мелочи</i></span></label>
+      <label class="circle c1"><input type="radio" name="circle" value="1"><span><b>II · Согласовано</b><i>до 1500 ₽ · с размахом</i></span></label>
+      <label class="circle c2"><input type="radio" name="circle" value="2"><span><b>III · Фонд министра</b><i>без лимита · особый случай</i></span></label>
+    </div>
+
+    <form id="add-form" class="add-form" autocomplete="off">
+      <div class="field">
+        <label for="inp-name">1 · Имя заявителя</label>
+        <input id="inp-name" name="name" maxlength="30" placeholder="например, Лёха из архива" required>
+      </div>
+      <div class="field">
+        <label for="inp-sin">2 · Главная добродетель</label>
+        <select id="inp-sin" name="sin"></select>
+      </div>
+      <div class="field">
+        <label for="inp-wish">3 · Пометка получателя <span class="hint">— намёк на подарок</span></label>
+        <input id="inp-wish" name="wish" maxlength="80" placeholder="не любит кружки, обожает чай, размер M…">
+      </div>
+      <button class="btn blood btn-add" type="submit">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        4 · Внести в реестр
+      </button>
+    </form>
+
+    <div class="book-head">
+      <h2>Журнал заявителей <span id="count" class="count">0</span></h2>
+      <div class="book-tools">
+        <button class="linklike" id="btn-demo" type="button">призвать демо-отдел</button>
+        <button class="linklike danger" id="btn-clear" type="button">сжечь журнал</button>
+      </div>
+    </div>
+    <ul id="list" class="sinners" aria-live="polite"></ul>
+    <p id="empty" class="empty">Пока тихо… Окно закрыто. Впиши хотя бы <b>трёх заявителей</b> — пример выше, за 30 секунд. Или жми «призвать демо-отдел».</p>
+
+    <div class="draw-row">
+      <p class="kicker">шаг II · жеребьёвка</p>
+      <button class="btn ember big" id="btn-draw" type="button" disabled><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><use href="#i-seal"/></svg>Поставить печать</button>
+      <p class="micro">Нужно 3+ заявителя. Себе не выпадешь. Цепочка <svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px" aria-hidden="true"><use href="#i-chain"/></svg> в списке — «этим двоим не дарить друг другу».</p>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel grimoire" aria-labelledby="h-result">
+    <div class="panel-head row">
+      <div>
+        <p class="kicker">шаг III · тайна</p>
+        <h2 id="h-result">Протокол Жеребьёвки</h2>
+        <p class="lede small" id="result-sub">Здесь появятся печати. До жеребьёвки — только шёпот приёмной.</p>
+      </div>
+      <span class="seal-mini" id="seal" aria-hidden="true">★</span>
+    </div>
+
+    <div id="boil" class="boil" hidden>
+      <div class="pot" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p>Печать греется… Министерство тасует заявления…</p>
+    </div>
+
+    <div id="result-empty" class="result-empty">
+      <svg viewBox="0 0 120 120" width="84" height="84" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#3a4152" stroke-width="2"/><text x="60" y="76" text-anchor="middle" font-size="40" fill="#3a4152">★</text></svg>
+      <p><b>Жеребьёвки ещё не было.</b><br>Слева собери отдел и нажми «Поставить печать». Каждый заявитель получит ровно одного получателя.</p>
+      <div class="how-mini"><span><b>1</b> впиши заявителей</span><span><b>2</b> поставь печать</span><span><b>3</b> узнай получателя тайно</span></div>
+    </div>
+
+    <div id="result" hidden>
+      <div class="tabs" role="tablist" aria-label="Режим просмотра">
+        <button role="tab" aria-selected="true" class="tab active" id="tab-secret" type="button">Тайно: узнай получателя</button>
+        <button role="tab" aria-selected="false" class="tab" id="tab-master" type="button">Ведущему: все пары</button>
+      </div>
+      <div id="pane-secret">
+        <label class="field">Кто обращается? <span class="hint">выбери себя — чужое не смотри</span>
+          <select id="sel-me"></select>
+        </label>
+        <button class="btn bone" id="btn-reveal" type="button">Показать моего получателя</button>
+        <div id="victim-card" class="victim" hidden></div>
+        <div class="omen-box">
+          <div class="omen-head"><h3>Резолюция для подарка</h3><div class="omen-btns"><button class="linklike" id="btn-omen" type="button">ещё 3 резолюции</button><button class="linklike" id="btn-omen-copy" type="button">скопировать</button></div></div>
+          <div id="omen-list" class="omen-list"></div>
+          <p id="omen-text" class="omen">Нажми «Показать моего получателя» — министерство подошьёт сразу 3 тёплые идеи под добродетель и бюджет.</p>
+        </div>
+        <div class="wrap-box"><h3>Как вручить по форме</h3><p id="wrap-text" class="micro">Нажми «показать получателя» — приложим способ вручения.</p></div>
+      </div>
+      <div id="pane-master" hidden>
+        <ol id="pairs" class="pairs"></ol>
+        <div class="master-tools">
+          <button class="btn ghost sm" id="btn-copy" type="button">Скопировать объявление</button>
+          <button class="btn ghost sm" id="btn-print" type="button">Печать грамот</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="borders" aria-label="Границы приёма">
+      <h3><svg viewBox="0 0 48 48" width="16" height="16" style="vertical-align:-2px" aria-hidden="true"><use href="#i-seal"/></svg> Границы приёма</h3>
+      <ul>
+        <li>Тёплые шутки — да. Травля, порча вещей, спойлеры сюрпризов — нет.</li>
+        <li>Никакой пошлости и NSFW. В министерстве работают приличные люди.</li>
+        <li>Подарок — в бюджет Круга. Обидел — пишешь объяснительную чаем.</li>
+        <li>Стоп-слово «приём окончен» — шутка прекращается без обид.</li>
+      </ul>
+    </aside>
+  </section>
+</main>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 600 24"><path d="M0 12 H250 M350 12 H600" stroke="#3A4152" stroke-width="1"/><g stroke="#B03A2E" fill="none" stroke-width="1.4"><circle cx="300" cy="12" r="10"/><text x="300" y="16" text-anchor="middle" font-size="10" fill="#B03A2E">★</text></g><g fill="#B03A2E"><circle cx="262" cy="12" r="2"/><circle cx="338" cy="12" r="2"/></g></svg></div>
+
+<!-- СКЛАД -->
+<section class="section bazaar-sec" id="bazaar">
+  <div class="sec-head">
+    <div><p class="kicker">склад резолюций · <span id="bazaar-count"></span></p><h2>Склад: что дарить получателю</h2>
+    <p class="sec-lede">Не знаешь что дарить? Выбери добродетель получателя — покажем подходящее. Всё тёплое, деловое и безобидное.</p></div>
+    <button class="btn ember" id="btn-random-gift" type="button"><svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><use href="#i-seal"/></svg>Мне повезёт в архиве</button>
+  </div>
+  <div class="omen-day" id="omen-day">
+    <div class="omen-day-seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-seal"/></svg></div>
+    <div><p class="kicker">резолюция дня</p><p class="omen-day-text" id="omen-day-text">…приёмная шепчет…</p></div>
+    <button class="btn ghost sm" id="btn-omen-day" type="button">Другая резолюция</button>
+  </div>
+  <div class="bazaar-tools">
+    <div class="chips" id="chips" role="group" aria-label="Фильтр по добродетели"></div>
+    <label class="search">Поиск <input id="gift-search" placeholder="ежедневник, термос, настолка…" maxlength="40"></label>
+  </div>
+  <div id="gift-grid" class="gift-grid"></div>
+  <button class="btn ghost big-centre" id="btn-more" type="button" hidden>Показать весь склад</button>
+  <div class="bazaar-foot">
+    <div class="dare-box"><h3>Доброе поручение к подарку</h3><p id="dare-text" class="micro">Нажми «Мне повезёт» — подошьём и поручение.</p></div>
+    <div class="wrap-list"><h3>Как упаковать</h3><ul id="wrap-ul"></ul></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-seal" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34"><circle cx="24" cy="24" r="21" fill="none" stroke="#B03A2E" stroke-width="2"/><text x="24" y="32" text-anchor="middle" font-size="20" fill="#E8A94F">★</text></svg><span lang="la">PROTOCOLUM SILENTII · НЕ ПАЛИ ТАЙНУ</span></div>
+  <span>Сделано в министерстве · данные живут только в твоём браузере</span>
+  <span class="foot-links"><a href="#top">наверх</a> · <button class="linklike" id="btn-wipe" type="button">забыть всё</button></span>
+</footer>
+
+<dialog id="rules">
+  <article>
+    <p class="kicker">регламент окна № 13</p>
+    <h2>Шесть параграфов приёма</h2>
+    <ol>
+      <li><b>Это Санта по форме.</b> Механика та же: каждому выпадает один человек для подарка. Отличие — добродетели вместо вишлистов, получатели вместо подопечных.</li>
+      <li><b>Минимум — 3 заявителя.</b> Двоим министерство не помощник.</li>
+      <li><b>Себе не выпадешь.</b> Цепочки-исключения учитываются при жеребьёвке.</li>
+      <li><b>Тон — тёплый, но в рамках.</b> Можно: добрый юмор, канцелярия с характером, дружеский роаст. Нельзя: травля, унижение, порча вещей, страх и боль, пошлость, принуждение к алкоголю.</li>
+      <li><b>Тайна sacred.</b> Не пали, чей ты Санта. «Ведущему» — только организатору.</li>
+      <li><b>Стоп-слово «приём окончен».</b> Шутка прекращается без обид. Обидел — угощаешь чаем и пишешь объяснительную.</li>
+    </ol>
+    <form method="dialog"><button class="btn ember" value="ok">Принимаю. Открыть окно</button></form>
+  </article>
+</dialog>
+
+<dialog id="reveal-modal">
+  <article class="reveal">
+    <div class="reveal-seal" aria-hidden="true"><svg viewBox="0 0 48 48" width="54" height="54"><circle cx="24" cy="24" r="21" fill="none" stroke="#B03A2E" stroke-width="2"/><text x="24" y="32" text-anchor="middle" font-size="20" fill="#B03A2E">★</text></svg></div>
+    <p class="reveal-kicker">Министерство изрекло…</p>
+    <h2 id="reveal-name">—</h2>
+    <p id="reveal-detail" class="reveal-detail">—</p>
+    <p id="reveal-omen" class="reveal-omen">—</p>
+    <form method="dialog" class="reveal-actions"><button class="btn bone" value="ok">Записал. Скрыть</button></form>
+    <p class="micro center">Отвернись от чужих глаз. Скрин с именем получателя = внеплановая инвентаризация.</p>
+  </article>
+</dialog>
+
+<script src="gifts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

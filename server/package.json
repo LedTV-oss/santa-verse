@@ -1,0 +1,13 @@
+{
+  "name": "tayny-satana-server",
+  "version": "1.0.0",
+  "description": "Тайный Сатана — сетевой ковен: грешники регистрируются сами по коду",
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
