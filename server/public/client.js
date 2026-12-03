@@ -98,7 +98,7 @@
       burstFromEl(e.currentTarget, 20);
       $("#btn-enter-admin").onclick = () => enterRoom(d.code);
       $("#btn-copy-invite").onclick = async () => {
-        const txt = `⛧ ТАЙНЫЙ САТАНА ⛧\nКовен «${d.title}». Заходи и впиши себя сам: ${location.origin}/?code=${d.code}\nКод: ${d.code}. Бюджет — круг ${["Лимб (до 500₽)", "Чревоугодие (до 1500₽)", "Гнев (без лимита)"][d.circle]}. Тайна sacred, стоп-слово «туши котёл»!`;
+        const txt = `⛧ ТАЙНЫЙ САТАНА ⛧\nКовен «${d.title}». Заходи и впиши себя сам: ${location.origin}/?code=${d.code}\nКод: ${d.code}. Бюджет — круг ${["Лимб (до 500₽)", "Чревоугодие (до 1500₽)", "Гнев (без лимита)"][d.circle]}. Тайна sacred, стоп-слово «туши котёл»!\nПосле регистрации сохрани личную ссылку — по ней войдёшь с другого устройства.`;
         try { await navigator.clipboard.writeText(txt); $("#btn-copy-invite").textContent = "Скопировано ✓"; setTimeout(() => ($("#btn-copy-invite").textContent = "Скопировать приглашение"), 1800); }
         catch { prompt("Скопируй приглашение:", txt); }
       };
@@ -308,7 +308,7 @@
   };
   $("#btn-invite2").onclick = async () => {
     const c = S.coven;
-    const txt = `⛧ ТАЙНЫЙ САТАНА ⛧\nКовен «${c.title}». Заходи и впиши себя сам: ${location.origin}/?code=${S.code}\nКод: ${S.code}. Бюджет — круг ${["Лимб (до 500₽)", "Чревоугодие (до 1500₽)", "Гнев (без лимита)"][c.circle]}. Тайна sacred, стоп-слово «туши котёл»!`;
+    const txt = `⛧ ТАЙНЫЙ САТАНА ⛧\nКовен «${c.title}». Заходи и впиши себя сам: ${location.origin}/?code=${S.code}\nКод: ${S.code}. Бюджет — круг ${["Лимб (до 500₽)", "Чревоугодие (до 1500₽)", "Гнев (без лимита)"][c.circle]}. Тайна sacred, стоп-слово «туши котёл»!\nПосле регистрации сохрани личную ссылку — по ней войдёшь с другого устройства.`;
     try { await navigator.clipboard.writeText(txt); $("#btn-invite2").textContent = "Скопировано ✓"; setTimeout(() => ($("#btn-invite2").textContent = "Приглашение"), 1600); }
     catch { prompt("Скопируй приглашение:", txt); }
   };
