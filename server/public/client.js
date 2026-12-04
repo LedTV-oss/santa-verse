@@ -97,6 +97,11 @@
       $("#created-link").textContent = location.origin + "/?code=" + d.code;
       burstFromEl(e.currentTarget, 20);
       $("#btn-enter-admin").onclick = () => enterRoom(d.code);
+      $("#btn-copy-link").onclick = async () => {
+        const bare = $("#created-link").textContent.trim();
+        try { await navigator.clipboard.writeText(bare); $("#btn-copy-link").textContent = "Скопировано ✓"; setTimeout(() => ($("#btn-copy-link").textContent = "Скопировать ссылку"), 1800); }
+        catch { prompt("Скопируй ссылку:", bare); }
+      };
       $("#btn-copy-invite").onclick = async () => {
         const txt = `⛧ ТАЙНЫЙ САТАНА ⛧\nКовен «${d.title}». Заходи и впиши себя сам: ${location.origin}/?code=${d.code}\nКод: ${d.code}. Бюджет — круг ${["Лимб (до 500₽)", "Чревоугодие (до 1500₽)", "Гнев (без лимита)"][d.circle]}. Тайна sacred, стоп-слово «туши котёл»!\nПосле регистрации сохрани личную ссылку — по ней войдёшь с другого устройства.`;
         try { await navigator.clipboard.writeText(txt); $("#btn-copy-invite").textContent = "Скопировано ✓"; setTimeout(() => ($("#btn-copy-invite").textContent = "Скопировать приглашение"), 1800); }
@@ -136,11 +141,10 @@
 
   /* копирование личной ссылки/кода */
   $("#btn-copy-mylink").onclick = async () => {
-    const mc = myCode();
-    if (!mc || !S.code) return;
-    const txt = `Моя личная ссылка в ковен «${S.coven ? S.coven.title : S.code}»: ${myLink(S.code, mc)}\nЛичный код: ${mc}. Открыл — и ты снова ты, даже с чужого устройства.`;
-    try { await navigator.clipboard.writeText(txt); $("#btn-copy-mylink").textContent = "скопировано ✓"; setTimeout(() => ($("#btn-copy-mylink").textContent = "скопировать ссылку"), 1600); }
-    catch { prompt("Скопируй ссылку:", txt); }
+    const bare = $("#my-link").textContent.trim();
+    if (!bare) return;
+    try { await navigator.clipboard.writeText(bare); $("#btn-copy-mylink").textContent = "скопировано ✓"; setTimeout(() => ($("#btn-copy-mylink").textContent = "скопировать ссылку"), 1600); }
+    catch { prompt("Скопируй ссылку:", bare); }
   };
   $("#btn-copy-mycode").onclick = async () => {
     const mc = myCode();
